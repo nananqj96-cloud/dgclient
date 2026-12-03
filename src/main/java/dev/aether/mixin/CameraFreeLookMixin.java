@@ -34,7 +34,11 @@ public abstract class CameraFreeLookMixin {
    private void aetherclient$freeLookThroughWalls(float distance, CallbackInfoReturnable<Float> cir) {
       FreeLookModule freeLook = FreeLookModule.get();
       if (freeLook != null && freeLook.isActive()) {
-         cir.setReturnValue(distance);
+         if (freeLook.seeThroughWalls()) {
+            cir.setReturnValue(10.0F);
+         } else {
+            cir.setReturnValue(2.0F);
+         }
       }
    }
 }
