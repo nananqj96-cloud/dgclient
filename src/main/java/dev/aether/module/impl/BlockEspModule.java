@@ -18,6 +18,8 @@ public class BlockEspModule extends Module {
     private final Map<Long, Block> layer = new HashMap<>();
     private Set<String> scannedIds = Set.of();
 
+    public final dev.aether.settings.BlockListSetting targets = new dev.aether.settings.BlockListSetting("Targets", "Targets");
+
     public BlockEspModule() {
         super("block-esp", "Highlights chosen blocks; touching blocks merge into one shape.", Category.RENDER);
     }

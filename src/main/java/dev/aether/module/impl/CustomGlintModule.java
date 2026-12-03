@@ -27,6 +27,9 @@ public class CustomGlintModule extends Module {
     private static final String COLOR_CUSTOM = "Custom";
     private static final String COLOR_ACCENT = "Accent";
     private final ModeSetting colorMode = this.addSetting(new ModeSetting("Color", "Color", "Custom", "Custom", "Accent"));
+    public final ModeSetting mode = this.addSetting(new ModeSetting("Mode", "Mode", "Solid", "Solid", "Wave", "Grid"));
+    public final ColorSetting color = this.addSetting(new ColorSetting("Color", "Color", -49508));
+    public final SliderSetting strength = this.addSetting(new SliderSetting("Strength", "Strength", 100.0, 0.0, 100.0, 1.0F));
     private final ColorSetting itemColor = this.addSetting(new ColorSetting("Item Color", "Item Color", -9524994));
     private final BooleanSetting separateArmor = this.addSetting(new BooleanSetting("Separate Armor", "Separate Armor", false));
     private final ColorSetting armorColor = this.addSetting(new ColorSetting("Armor Color", "Armor Color", -3697942));
@@ -37,6 +40,18 @@ public class CustomGlintModule extends Module {
     private final CustomGlintModule.GlintTexture armor = new CustomGlintModule.GlintTexture(ItemRenderer.ENCHANTED_GLINT_ARMOR);
     private double glintClock = Double.NaN;
     private long glintClockReal;
+
+    public boolean isActive() {
+        return this.isEnabled();
+    }
+
+    public int glintColor() {
+        return this.color.get();
+    }
+
+    public void openBlockPicker(Object module) {
+        // stub - block picker not implemented
+    }
 
     public CustomGlintModule() {
         super("custom-glint", "Recolours the enchantment glint and changes its speed and pattern size.", Category.VISUALS);

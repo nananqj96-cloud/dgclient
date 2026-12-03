@@ -19,6 +19,10 @@ public class FreecamModule extends Module {
     private final BooleanSetting scrollResets = this.addSetting(new BooleanSetting("Reset Scroll Speed", "Reset Scroll Speed", true));
     private final SliderSetting chunkDistance = this.addSetting(new SliderSetting("Chunks", "Chunks", 12.0, 2.0, 32.0, 1.0F));
 
+    public boolean isActive() {
+        return this.isEnabled();
+    }
+
     public FreecamModule() {
         super("freecam", "Detached camera.", Category.MISC);
     }

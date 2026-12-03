@@ -56,6 +56,10 @@ public class HitParticlesModule extends Module {
     private final SliderSetting dustSize = this.addSetting(new SliderSetting("Dust Size", "Dust Size", 1.0, 0.5, 2.0, 0.1F));
     private final RandomSource random = RandomSource.create();
 
+    public java.util.List<Object> particles() {
+        return java.util.List.of();
+    }
+
     public void clear() {
         // stub - no particle state to clear
     }

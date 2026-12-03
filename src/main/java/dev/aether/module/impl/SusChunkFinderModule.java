@@ -16,10 +16,13 @@ public class SusChunkFinderModule extends Module {
     private final ColorSetting chunkColor = this.addSetting(new ColorSetting("Chunk Color", "Chunk Color", 1627325444));
     private final BooleanSetting tracers = this.addSetting(new BooleanSetting("Tracers", "Tracers", true));
     private final BooleanSetting detectMined = this.addSetting(new BooleanSetting("Detect Mined Clusters", "Detect Mined Clusters", false));
+    public dev.aether.suschunk.SusChunkScanner scanner;
+    public final BooleanSetting smartMode = this.addSetting(new BooleanSetting("Smart Mode", "Smart Mode", true));
     private final ColorSetting minedColor = this.addSetting(new ColorSetting("Mined Color", "Mined Color", 1621511679));
 
     public SusChunkFinderModule() {
         super("sus-chunk-finder", "Finds chunks with signs of player activity from grown amethyst, kelp, vines, bamboo, cocoa and bee nests.", Category.EXPLOIT);
+        this.scanner = new dev.aether.suschunk.SusChunkScanner(this);
     }
 
     @Override
