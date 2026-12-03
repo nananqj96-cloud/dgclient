@@ -42,8 +42,12 @@ public class HitParticlesModule extends Module {
     private static final int PEEP_DUST = 16743112;
     public final ModeSetting type = this.addSetting(new ModeSetting("Type", "Type", "Crit", "Crit", "Magic Crit", "Spark", "Flame", "Soul Flame", "End Rod", "Totem", "Heart", "Dust"));
     public final BooleanSetting rainbow = this.addSetting(new BooleanSetting("Rainbow", "Rainbow", false));
-    private final SliderSetting amount = this.addSetting(new SliderSetting("Amount", "Amount", 10.0, 1.0, 40.0, 1.0F));
-    private final SliderSetting spread = this.addSetting(new SliderSetting("Spread", "Spread", 1.0, 0.25, 3.0, 0.25F));
+    public final SliderSetting amount = this.addSetting(new SliderSetting("Amount", "Amount", 10.0, 1.0, 40.0, 1.0F));
+    public final SliderSetting size = this.addSetting(new SliderSetting("Size", "Size", 1.0, 0.5, 2.0, 0.1F));
+    public final SliderSetting lifetime = this.addSetting(new SliderSetting("Lifetime", "Lifetime", 1.0, 0.5, 3.0, 0.1F));
+    public final SliderSetting glow = this.addSetting(new SliderSetting("Glow", "Glow", 80.0, 0.0, 200.0, 1.0F));
+    public final BooleanSetting shockwave = this.addSetting(new BooleanSetting("Shockwave", "Shockwave", false));
+    public final SliderSetting spread = this.addSetting(new SliderSetting("Spread", "Spread", 1.0, 0.25, 3.0, 0.25F));
     private final ModeSetting origin = this.addSetting(new ModeSetting("Origin", "Origin", "Impact", "Impact", "Body"));
     private final BooleanSetting onlyCrits = this.addSetting(new BooleanSetting("Only Crits", "Only Crits", false));
     private final ModeSetting targets = this.addSetting(new ModeSetting("Targets", "Targets", "Living", "Living", "Players", "All"));
@@ -51,6 +55,14 @@ public class HitParticlesModule extends Module {
     private final ColorSetting dustColor = this.addSetting(new ColorSetting("Custom Color", "Custom Color", -657929));
     private final SliderSetting dustSize = this.addSetting(new SliderSetting("Dust Size", "Dust Size", 1.0, 0.5, 2.0, 0.1F));
     private final RandomSource random = RandomSource.create();
+
+    public void clear() {
+        // stub - no particle state to clear
+    }
+
+    public void spawnAt(double x, double y, double z) {
+        // stub - no particle spawn logic
+    }
 
     public HitParticlesModule() {
         super("hit-particles", "Spawns particles where your hits land.", Category.VISUALS);

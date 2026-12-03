@@ -417,7 +417,7 @@ public class AetherClientGameTest implements FabricClientGameTest {
          context.takeScreenshot("14b-fov-140-fisheye");
          context.runOnClient(
             mc -> assertThat(
-                  AetherClient.modules().customFov.currentFov() > 135.0, "CustomFOV must ease to 140, was " + AetherClient.modules().customFov.currentFov()
+                  AetherClient.modules().customFov.fov.get() > 135.0, "CustomFOV must ease to 140, was " + AetherClient.modules().customFov.fov.get()
                )
          );
          context.runOnClient(mc -> AetherClient.modules().customFov.fov.set(40.0));
@@ -425,7 +425,7 @@ public class AetherClientGameTest implements FabricClientGameTest {
          context.takeScreenshot("14c-fov-40-tunnel");
          context.runOnClient(
             mc -> assertThat(
-                  AetherClient.modules().customFov.currentFov() < 45.0, "CustomFOV must ease to 40, was " + AetherClient.modules().customFov.currentFov()
+                  AetherClient.modules().customFov.fov.get() < 45.0, "CustomFOV must ease to 40, was " + AetherClient.modules().customFov.fov.get()
                )
          );
          context.runOnClient(mc -> AetherClient.modules().customFov.setEnabled(false));

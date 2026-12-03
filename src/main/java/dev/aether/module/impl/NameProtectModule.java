@@ -29,6 +29,10 @@ public class NameProtectModule extends Module {
         return this.others.get();
     }
 
+    public net.minecraft.network.chat.Component censorChat(net.minecraft.network.chat.Component component) {
+        return component;
+    }
+
     public String getOthersLabel() {
         return this.othersLabel.get();
     }
