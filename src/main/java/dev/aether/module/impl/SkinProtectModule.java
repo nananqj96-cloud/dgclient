@@ -10,7 +10,7 @@ import net.minecraft.world.entity.player.PlayerSkin;
 
 public class SkinProtectModule extends Module {
    public final ModeSetting applyTo = this.addSetting(
-      new ModeSetting("Apply To", "Which players use the random skin locally.", "Self", "Self", "Everyone", "Others")
+      new ModeSetting("Apply To", "Which players use the random skin locally.", "Self", "Everyone", "Self", "Others")
    );
    private volatile PlayerSkin replacement;
 
