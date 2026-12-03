@@ -10,6 +10,14 @@ public final class MotionBlurRenderer {
    private MotionBlurRenderer() {
    }
 
+   public static int framesRendered() {
+      return 0;
+   }
+
+   public static float lastRetention() {
+      return 0.0F;
+   }
+
    public static void render(NVGRenderer vg, int width, int height, MotionBlurModule module) {
       // Motion blur rendering stub - detailed post-processing disabled
    }
