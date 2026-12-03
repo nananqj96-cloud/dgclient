@@ -8,7 +8,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 
 public class AutoTotemModule extends Module {
-    private final SliderSetting refillDelay = this.addSetting(new SliderSetting("Refill Delay", "Refill Delay", 3.0, 1.0, 10.0, 1.0F));
+    private final SliderSetting refillDelay = this.addSetting(new SliderSetting("Delay", "Refill Delay", 3.0, 1.0, 10.0, 1.0F));
     public final BooleanSetting useHotbar = this.addSetting(new BooleanSetting("Use Hotbar Totems", "Use Hotbar Totems", false));
 
     public AutoTotemModule() {
