@@ -12,7 +12,7 @@ public class AutoTotemModule extends Module {
     public final BooleanSetting useHotbar = this.addSetting(new BooleanSetting("Use Hotbar Totems", "Use Hotbar Totems", false));
 
     public AutoTotemModule() {
-        super("autototem", "Refills an empty offhand with a totem from your inventory, at a human pace you choose with Refill Delay.", Category.COMBAT);
+        super("Auto Totem", "Refills an empty offhand with a totem from your inventory, at a human pace you choose with Refill Delay.", Category.COMBAT);
     }
 
     @Override
