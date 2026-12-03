@@ -10,7 +10,8 @@ import net.minecraft.client.player.LocalPlayer;
 public class FreecamModule extends Module {
     private final SliderSetting speed = this.addSetting(new SliderSetting("Speed", "Speed", 1.0, 0.1, 50.0, 0.1F));
     private final SliderSetting verticalSpeed = this.addSetting(new SliderSetting("Vertical", "Vertical", 1.0, 0.2, 5.0, 0.05F));
-    private final BooleanSetting smoothing = this.addSetting(new BooleanSetting("Smooth", "Smooth", true));
+    public final BooleanSetting smoothing = this.addSetting(new BooleanSetting("Smooth", "Smooth", true));
+    public final BooleanSetting showPlayerModel = this.addSetting(new BooleanSetting("Show Player Model", "Show Player Model", true));
     private final BooleanSetting showOwnBody = this.addSetting(new BooleanSetting("Body", "Body", true));
     private final BooleanSetting showHands = this.addSetting(new BooleanSetting("Hands", "Hands", true));
     private final BooleanSetting bodyFollowsKeys = this.addSetting(new BooleanSetting("Keys Move Body", "Keys Move Body", false));

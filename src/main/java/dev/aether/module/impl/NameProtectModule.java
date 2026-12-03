@@ -2,11 +2,13 @@ package dev.aether.module.impl;
 
 import dev.aether.module.Module;
 import dev.aether.module.Category;
+import dev.aether.settings.BooleanSetting;
 import dev.aether.settings.ModeSetting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 
 public class NameProtectModule extends Module {
+    public final BooleanSetting selfOnly = this.addSetting(new BooleanSetting("Self Only", "Self Only", false));
     private final ModeSetting others = this.addSetting(new ModeSetting("Others", "Others", "Keep", "Keep", "Same Label", "Numbered"));
     private final ModeSetting othersLabel = this.addSetting(new ModeSetting("Others Label", "Others Label", "Player", "Player", "Anonymous", "Unknown"));
 
