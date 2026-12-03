@@ -36,11 +36,30 @@ public class AutoWalkModule extends Module {
                 return;
             }
         }
+
         boolean walking = player.zza != 0.0F || player.xxa != 0.0F;
         if (walking && !this.wasWalking) {
             this.wasWalking = true;
         } else if (!walking && this.wasWalking) {
             this.wasWalking = false;
+        }
+
+        // Press the appropriate movement key based on direction
+        String dir = this.direction.get();
+        mc.options.keyUp.setDown(dir.equals("Forward"));
+        mc.options.keyDown.setDown(dir.equals("Backward"));
+        mc.options.keyLeft.setDown(dir.equals("Left"));
+        mc.options.keyRight.setDown(dir.equals("Right"));
+    }
+
+    @Override
+    protected void onDisable() {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.options != null) {
+            mc.options.keyUp.setDown(false);
+            mc.options.keyDown.setDown(false);
+            mc.options.keyLeft.setDown(false);
+            mc.options.keyRight.setDown(false);
         }
     }
 }
