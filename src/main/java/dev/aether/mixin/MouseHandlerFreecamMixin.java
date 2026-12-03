@@ -12,7 +12,7 @@ public abstract class MouseHandlerFreecamMixin {
       method = {"onScroll(JDD)V"},
       at = {@At("TAIL")}
    )
-   private void aetherclient$freecamMouse(double mouseX, double mouseY, double scrollDelta, CallbackInfo ci) {
+   private void aetherclient$freecamMouse(long windowHandle, double mouseX, double scrollDelta, CallbackInfo ci) {
       // Freecam mouse look stub - Anubis-internal API disabled
    }
 }
