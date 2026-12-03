@@ -17,7 +17,7 @@ import net.minecraft.world.phys.Vec3;
 
 public class CoordSnapperModule extends Module {
     private final KeybindSetting key = this.addSetting(new KeybindSetting("Key", "Key", 80));
-    private final ModeSetting target = this.addSetting(new ModeSetting("Target", "Target", "Looked At", "Looked At", "Own Position"));
+    private final ModeSetting target = this.addSetting(new ModeSetting("Target", "Target", "Own Position", "Looked At", "Own Position"));
     private final SliderSetting range = this.addSetting(new SliderSetting("Range", "Range", 256.0, 16.0, 512.0, 1.0F));
     private final BooleanSetting stopAtFluids = this.addSetting(new BooleanSetting("Stop at Fluids", "Stop at Fluids", false));
     private final ModeSetting format = this.addSetting(new ModeSetting("Format", "Format", "X Y Z", "X Y Z", "X, Y, Z", "/tp Command"));
