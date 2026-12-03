@@ -49,7 +49,7 @@ public class FakePayModule extends Module {
       new StringSetting("Command", "Command name to intercept (default: pay).", "pay")
    );
    public final StringSetting currency = this.addSetting(
-      new StringSetting("Currency Symbol", "Symbol shown after the amount. Leave empty for none.", "$")
+      new StringSetting("Currency Symbol", "Symbol shown after the amount. Leave empty for none.", "$", 4, "")
    );
 
    public FakePayModule() {
